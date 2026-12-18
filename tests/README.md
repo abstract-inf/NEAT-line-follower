@@ -26,3 +26,8 @@ The short temporary path avoids Windows path-length failures in the snapshot fix
 ## Shared and historical checks
 
 Robot, sensor, track, episode, PID, viewer and memory checks protect the common simulator. Speed, fast, smooth, quality, follow-up and joint study checks protect the corresponding preserved launchers and checkpoint formats. Keep them with the implementations they verify. Python caches are ignored and are not research results.
+
+
+Tests marked requires_archive use original saved models or raw experiment records
+from the ignored runs directory. They skip in a clean checkout. Restore the named
+archive to execute them; environment and source-only checks still run normally.

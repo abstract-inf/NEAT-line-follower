@@ -118,6 +118,7 @@ def test_actual_pid_class_permits_full_target_only_at_base_one():
             assert np.mean(action)*cap==base*cap
 
 
+@pytest.mark.requires_archive("runs/neat-fast-study/final-review-20261121/comparison-1m/frozen/seed-01.pkl")
 def test_seed_specific_warm_start_is_deterministic_and_preserves_exact_parent():
     for seed,generation in enumerate(common.PARENTS,1):
         path=common.ROOT/f'runs/neat-fast-study/final-review-20261121/comparison-1m/frozen/seed-{seed:02d}.pkl'
@@ -180,6 +181,7 @@ def test_checkpoint_commits_and_roundtrips_random_state(tmp_path):
     assert not list(tmp_path.glob('*.tmp'))
 
 
+@pytest.mark.requires_archive("runs/neat-fast-study/prepared/protocol.json")
 def test_physics_smoke_component_accounting_and_fullspeed_window(tmp_path):
     from line_follower.fast_study import centered_course
     prior=common.read(common.ROOT/'runs/neat-fast-study/prepared/protocol.json')
@@ -267,6 +269,7 @@ class StubPool:
     def imap(self,function,tasks,chunksize=1):return StubIterator([function(t) for t in tasks])
 
 
+@pytest.mark.requires_archive("runs/neat-fast-study/final-review-20261121/comparison-1m/frozen/seed-01.pkl")
 def test_training_commit_resume_boundary_with_evolution_stubbed(tmp_path,monkeypatch):
     from types import SimpleNamespace
     parent=common.ROOT/'runs/neat-fast-study/final-review-20261121/comparison-1m/frozen/seed-01.pkl'

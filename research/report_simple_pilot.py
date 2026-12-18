@@ -104,7 +104,8 @@ def freeze(blobs, output):
                 (staging / entry['file']).write_bytes(blobs[role])
             (staging / 'analysis.py').write_bytes(blobs['analysis-source'])
             (staging / 'manifest.json').write_bytes(data)
-            staging.rename(target)
+            from run_neat_fast_study import publish_directory
+            publish_directory(staging, target, 'manifest.json')
     return target
 
 

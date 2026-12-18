@@ -221,6 +221,7 @@ def test_assessment_requires_finished_seeds_before_loading_test(prepared, monkey
         launcher.assess(output, p, plan)
 
 
+@pytest.mark.requires_archive("runs/neat-speed-study/assessment/frozen/seed-01-low.pkl")
 def test_engine_checkpoints_before_any_qualified_winner_then_resumes(tmp_path, monkeypatch):
     import line_follower.experiments as engine
     from line_follower.tracks import GeneratorConfig

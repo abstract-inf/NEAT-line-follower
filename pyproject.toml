@@ -1,11 +1,14 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "neat-line-follower-mujoco"
-version = "0.1.0"
-description = "Reproducible NEAT and PID line-following experiments in MuJoCo"
+version = "0.2.0"
+description = "MuJoCo simulation environment for line-following robotics research"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.txt", "THIRD_PARTY_NOTICES.md"]
 requires-python = ">=3.11"
 dependencies = [
   "mujoco==4.0.0",
@@ -13,6 +16,10 @@ dependencies = [
   "Pillow>=11,<13",
   "neat-python==0.92",
 ]
+
+[project.urls]
+Repository = "https://github.com/abstract-inf/NEAT-line-follower"
+Issues = "https://github.com/abstract-inf/NEAT-line-follower/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]

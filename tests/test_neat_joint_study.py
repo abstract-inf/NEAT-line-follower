@@ -67,6 +67,7 @@ def test_completion_priority_incomplete_identity_and_bounds():
     assert not partial['joint_feasible']
 
 
+@pytest.mark.requires_archive("runs/neat-quality-followup-v1/prepared/inputs/reference-validation.json")
 def test_saved_parent_selection_reproduces_declared_candidate():
     audit = protocol.select_parent(protocol.ROOT / 'runs/neat-quality-followup-v1')
     selected = audit['selected']
@@ -76,6 +77,7 @@ def test_saved_parent_selection_reproduces_declared_candidate():
     assert selected['minimum_straight_speed_m_s'] >= .95
 
 
+@pytest.mark.requires_archive("runs/neat-quality-followup-v1/development/fast/champions/generation-0033-rank-2.pkl")
 def test_template_changes_only_powers_and_preserves_100_actions(tmp_path):
     original = protocol.ROOT / 'runs/neat-quality-followup-v1/development/fast/champions/generation-0033-rank-2.pkl'
     target = tmp_path / 'template.pkl'

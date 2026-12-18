@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this environment in your research, please cite the software and record the version or commit used."
+type: software
+title: "MuJoCo Line-Following Environment"
+version: 0.2.0
+date-released: 2026-12-18
+authors:
+  - family-names: AlAtout
+    given-names: Yazan
+repository-code: "https://github.com/abstract-inf/NEAT-line-follower"
+license: MIT

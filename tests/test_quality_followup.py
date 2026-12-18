@@ -41,6 +41,7 @@ def test_completion_priority_and_incomplete_fitness_are_preserved():
     assert fitness.score_batch(batch(.98), reference)['fitness'] > fitness.score_batch(batch(.7), reference)['fitness']
 
 
+@pytest.mark.requires_archive("runs/neat-quality-speed-v1/prepared/inputs/warm-start-g0083.pkl")
 def test_smooth_reconstruction_matches_three_saved_v1_genotypes():
     original = protocol.ROOT / 'runs/neat-quality-speed-v1'
     previous_state = random.getstate()
@@ -118,6 +119,7 @@ def test_verify_rejects_tampering(tmp_path, fault):
         protocol.verify(tmp_path)
 
 
+@pytest.mark.requires_archive("runs/neat-quality-speed-v1/prepared/protocol.json")
 def test_prepare_requires_completed_v1_before_creating_run(tmp_path, monkeypatch):
     original_read = protocol.read
     def incomplete(path):

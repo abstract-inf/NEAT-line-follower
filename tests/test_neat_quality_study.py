@@ -81,6 +81,7 @@ def test_reference_zero_error_uses_explicit_training_floor():
     assert result['command_jitter_limit'] == .0005
 
 
+@pytest.mark.requires_archive("runs/neat-smooth-study-v1/prepared/inputs/seed-01.pkl")
 def test_genotype_identity_ignores_key_and_fitness_but_not_weights():
     from line_follower.controllers import read_model_artifact
     from neat_quality_study.protocol import ROOT
@@ -117,6 +118,7 @@ def test_protocol_rejects_changed_frozen_material(tmp_path, change):
     with pytest.raises(ValueError):protocol.verify(tmp_path)
 
 
+@pytest.mark.requires_archive("runs/neat-smooth-study-v1/pilot/seed-01/smooth/champions/generation-0083.pkl")
 def test_quality_training_checkpoint_resume_with_reproduction_stubbed(tmp_path, monkeypatch):
     import json, pickle, gzip, csv, shutil, random
     from types import SimpleNamespace

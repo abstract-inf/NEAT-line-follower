@@ -10,6 +10,7 @@ def row(speed):
             "geometry_lateral_rmse_m": 0.}
 
 
+@pytest.mark.requires_archive("runs/pid-100-smoothness-20261119/tuned-1.00.json")
 def test_search_candidates_allow_full_cruise_and_preserve_recovery():
     policies, _ = study.candidates()
     baseline = study.read_json(study.SLOW_PID)
