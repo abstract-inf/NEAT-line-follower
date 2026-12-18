@@ -148,5 +148,8 @@ class PopulationScene:
                 for name in ("dataid", "matid", "texid", "texcoord", "texuniform", "emission", "specular", "shininess", "reflectance"):
                     setattr(geom, name, getattr(source, name))
                 geom.texrepeat[:] = source.texrepeat
+                # mjv_initGeom does not clear every render-classification field
+                # on every platform. Copy the opacity flag with the material.
+                geom.transparent = source.transparent
                 offset += 1
         scene.ngeom = offset

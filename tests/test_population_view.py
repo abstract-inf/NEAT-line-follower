@@ -77,6 +77,18 @@ def test_grid_keeps_real_textures_and_places_200_independent_robot_instances():
     assert np.array_equal(simulation.model.geom_rgba, population.original_rgba)
 
 
+def test_grid_clears_stale_transparency_flags_on_reused_scene():
+    simulation = Simulation()
+    simulation.reset(straight_track())
+    simulation.enable_rendering()
+    population = PopulationScene(simulation)
+    scene = mujoco.MjvScene(simulation.model, maxgeom=1000)
+    for geom in scene.geoms:
+        geom.transparent = True
+    population.draw(scene, [(simulation.data.qpos.copy(), "running")]*2, grid=True)
+    assert all(not geom.transparent for geom in scene.geoms[:scene.ngeom])
+
+
 def test_batched_sensor_rays_match_individual_pose_dependent_readings():
     from line_follower.simulation import sample_sensor_rays
 
