@@ -96,7 +96,7 @@ Procedural generation supports beginner, intermediate, and advanced courses.
 Branches are distractors; the intended route continues straight through the
 junction. Saved tracks include line widths, gaps, branches, seed, and hash.
 
-Run `python -m line_follower prepare-suite --output benchmarks/my-suite` to save
+Run `python -m line_follower prepare-suite --output runs/my-suite` to save
 training, validation, and final-test sets for a new study. See the
 [experiment guide](methodology.md) for training and evaluation workflows.
 
@@ -115,5 +115,5 @@ On macOS, use `mjpython -m line_follower view --seed 42` for the passive viewer.
 ## Scope
 
 This is a simulated nominal robot with assumed physical parameters. Sensor
-noise and hardware transfer are research extensions. The repository retains
-study-specific NEAT training scripts and historical experiment records.
+noise and hardware transfer are research extensions. The paper's study scripts and historical results are available on the
+[research branch](https://github.com/abstract-inf/NEAT-line-follower/tree/research/mujoco-neat-pid).

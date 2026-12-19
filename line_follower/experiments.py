@@ -117,9 +117,9 @@ def snapshot_sources(destination: str | Path) -> None:
     sources = [p for p in (root / "line_follower").rglob("*") if p.suffix in {".py", ".xml", ".json", ".txt"}]
     sources += list((root / "configs").glob("*.json"))
     sources += [p for p in (root / "docs").rglob("*") if p.suffix in {".md", ".py", ".txt", ".json"}]
-    sources += [root / name for name in ("run_training.py", "run_corner_training.py", "run_speed_training.py", "continue_training.py",
-                                        "benchmark_training.py", "plot_training.py", "prepare_resume.py",
-                                        "pyproject.toml", "requirements-lock.txt", "README.md", "THIRD_PARTY_NOTICES.md")]
+    sources += list((root / "examples").glob("*.py"))
+    sources += [root / name for name in ("pyproject.toml", "README.md", "LICENSE.txt",
+                                        "THIRD_PARTY_NOTICES.md", "CITATION.cff")]
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for source in sorted(set(sources)):
             if source.is_file():
@@ -427,7 +427,7 @@ def _report_training_fitness(output: Path, generation: int,
 def train(output: str | Path, suite_path: str | Path, settings: TrainConfig | None = None,
           robot: RobotConfig | None = None, episode: EpisodeConfig | None = None,
           neat_path: str | Path | None = None, resume: str | Path | None = None,
-          stop_after: int | None = None, geometry_lock: str | Path = "configs/geometry-freeze.json",
+          stop_after: int | None = None, geometry_lock: str | Path = "runs/geometry-freeze.json",
           live_preview: bool = False, initial_model: str | Path | None = None,
           quality_reference: str | Path | None = None) -> Path:
     """Train without ever loading test track files or evaluating their outcomes."""

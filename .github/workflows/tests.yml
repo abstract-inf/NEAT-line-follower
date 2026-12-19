@@ -19,3 +19,4 @@ jobs:
       - run: python -m pip install -e ".[dev,plots]"
       - run: python -m pytest -q
       - run: python examples/custom_controller.py --courses 1 --time-limit 0.1
+

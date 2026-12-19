@@ -17,7 +17,7 @@ from .experiments import TrainConfig, evaluate, seen_tracks, train, write_json
 from .suites import create_suite, load_split
 from .tracks import DIFFICULTIES, GeneratorConfig, TrackMask, TrackSpec, generate_track, straight_track, validate_track
 
-DEFAULT_SUITE = "benchmarks/suite/suite.json"
+DEFAULT_SUITE = "runs/suite/suite.json"
 
 
 def _robot(args, metadata: dict | None = None) -> RobotConfig:
@@ -84,7 +84,7 @@ def parser() -> argparse.ArgumentParser:
     generate.add_argument("--preview", help="Optional floor mask PNG")
     generate.add_argument("--generator-config", help="JSON GeneratorConfig, including feature exclusions")
     suite = commands.add_parser("prepare-suite", help="Freeze training benchmark, validation, and test splits")
-    suite.add_argument("--output", default="benchmarks/suite")
+    suite.add_argument("--output", default="runs/suite")
     suite.add_argument("--seed", type=int, default=20261027)
     suite.add_argument("--validation-count", type=int, default=30)
     suite.add_argument("--test-count", type=int, default=90)
@@ -118,7 +118,7 @@ def parser() -> argparse.ArgumentParser:
     pilot_report.add_argument("--run", required=True)
     freeze = commands.add_parser("freeze-robot", help="Explicitly select and fingerprint geometry before starting evolution")
     _add_physics_arguments(freeze)
-    freeze.add_argument("--output", default="configs/geometry-freeze.json")
+    freeze.add_argument("--output", default="runs/geometry-freeze.json")
     gpu = commands.add_parser("gpu-benchmark", help="Optional CUDA physics/parity probe; never trains NEAT")
     gpu.add_argument("--worlds", type=int, default=32)
     gpu.add_argument("--control-steps", type=int, default=60)
@@ -142,7 +142,7 @@ def parser() -> argparse.ArgumentParser:
     presentation.add_argument("--visualize", action="store_true", help="Show champions in a separate MuJoCo window; physics workers remain unpaced")
     presentation.add_argument("--headless", dest="visualize", action="store_false", help="No rendering (default)")
     training.set_defaults(visualize=False)
-    training.add_argument("--geometry-lock", default="configs/geometry-freeze.json")
+    training.add_argument("--geometry-lock", default="runs/geometry-freeze.json")
     training.add_argument("--neat-config")
     training.add_argument("--episode-config")
     training.add_argument("--time-limit", type=float, help="Explicit episode override, useful for integration checks")
@@ -185,7 +185,7 @@ def parser() -> argparse.ArgumentParser:
     study.add_argument("--workers", type=int, default=1)
     study.add_argument("--backend", choices=("cpu", "gpu"), default="cpu")
     study.add_argument("--gpu-batch-size", type=int, default=128)
-    study.add_argument("--geometry-lock", default="configs/geometry-freeze.json")
+    study.add_argument("--geometry-lock", default="runs/geometry-freeze.json")
     _add_physics_arguments(study)
     return root
 

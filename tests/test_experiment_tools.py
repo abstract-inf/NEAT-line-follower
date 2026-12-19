@@ -17,44 +17,6 @@ from line_follower.experiments import Evaluator, write_json, _restore_logs, _sav
 from line_follower.tracks import straight_track
 
 
-def test_fresh_launcher_sessions_preserve_existing_runs_and_reserve_unique_folders(tmp_path):
-    from concurrent.futures import ThreadPoolExecutor
-    from run_training import new_run_directory
-
-    base = tmp_path / "session"
-    base.mkdir()
-    sentinel = base / "previous-results.csv"
-    sentinel.write_text("preserve this run", encoding="utf-8")
-    with ThreadPoolExecutor(max_workers=4) as workers:
-        outputs = list(workers.map(lambda _: new_run_directory(base, create=True), range(4)))
-    assert {path.name for path in outputs} == {"session-02", "session-03", "session-04", "session-05"}
-    assert all(path.is_dir() for path in outputs)
-    assert sentinel.read_text() == "preserve this run"
-
-
-def test_launcher_dry_run_path_selection_creates_nothing(tmp_path):
-    from run_training import new_run_directory
-
-    base = tmp_path / "uncreated-parent" / "session"
-    assert new_run_directory(base) == base
-    assert not base.parent.exists()
-
-
-def test_launcher_resume_keeps_saved_schedule_and_timeout_without_rewriting_globals(tmp_path):
-    from run_training import session_training_settings
-    from line_follower.experiments import TrainConfig
-
-    saved = TrainConfig(generations=5, time_limit=None, backend="gpu", gpu_batch_size=200)
-    requested = replace(saved, generations=20, time_limit=60)
-    checkpoint = tmp_path / "checkpoint.pkl.gz"
-    _save_checkpoint(checkpoint, {"settings": saved})
-    effective, overrides = session_training_settings(requested, checkpoint)
-    assert effective == saved
-    assert overrides == {"generations": {"requested": 20, "checkpoint": 5},
-                         "time_limit": {"requested": 60, "checkpoint": None}}
-    assert session_training_settings(requested, None) == (requested, {})
-
-
 def test_progress_file_lock_does_not_abort_evaluation(tmp_path, monkeypatch, capsys):
     from pathlib import Path
     from line_follower.experiments import _progress_reporter
@@ -90,43 +52,6 @@ def test_essential_metadata_retries_transient_locks_and_does_not_hide_persistent
     monkeypatch.setattr(Path, "replace", permanently_locked)
     with pytest.raises(PermissionError):
         write_json(tmp_path / "essential.json", {"saved": True})
-
-
-def test_recovery_audit_accepts_only_observer_and_logging_changes(tmp_path):
-    import zipfile
-    from prepare_resume import audit_sources
-
-    package = tmp_path / "line_follower"
-    package.mkdir()
-    before = {"viewer.py": "DISPLAY = 1\n", "fitness.py": "FITNESS = 1\n",
-              "experiments.py": "def write_json():\n    return 1\ndef train():\n    return 1\n"}
-    path = tmp_path / "source.zip"
-    with zipfile.ZipFile(path, "w") as archive:
-        for name, source in before.items():
-            archive.writestr(f"line_follower/{name}", source)
-            (package / name).write_bytes(source.encode())
-    (package / "viewer.py").write_text("DISPLAY = 2\n")
-    (package / "experiments.py").write_text(before["experiments.py"].replace("def write_json():\n    return 1", "def write_json():\n    return 2"))
-    with zipfile.ZipFile(path) as archive:
-        _, changes = audit_sources(archive, tmp_path)
-        assert len(changes) == 2
-        (package / "fitness.py").write_text("FITNESS = 2\n")
-        with pytest.raises(ValueError, match="Scientific/non-observer"):
-            audit_sources(archive, tmp_path)
-        (package / "fitness.py").write_bytes(before["fitness.py"].encode())
-        (package / "experiments.py").write_text(before["experiments.py"].replace("def train():\n    return 1", "def train():\n    return 2"))
-        with pytest.raises(ValueError, match="Scientific/non-observer"):
-            audit_sources(archive, tmp_path)
-
-
-def test_gpu_capacity_recovery_rejects_smaller_buffers_and_physics_changes():
-    from prepare_resume import capacity_increase_only
-
-    source = b"CONTACTS_PER_WORLD = 32\nCONSTRAINTS_PER_WORLD = 128\ndef step():\n    return 1\n"
-    increased = source.replace(b"= 32", b"= 512").replace(b"= 128", b"= 2048")
-    assert capacity_increase_only(source, increased)
-    assert not capacity_increase_only(source, increased.replace(b"return 1", b"return 2"))
-    assert not capacity_increase_only(source, source.replace(b"= 32", b"= 16"))
 
 
 def fixed_genomes():

@@ -15,7 +15,6 @@ import math
 import multiprocessing as mp
 from pathlib import Path
 import time
-import zipfile
 
 import numpy as np
 
@@ -211,10 +210,6 @@ def run_study(output: Path, suite: Path, robot: RobotConfig, episode: EpisodeCon
                "selection": "lexicographic completion, progress, negative RMSE, negative successful time",
                "neat_model_sha256_before_tuning": original_model_hash, "suite_sha256": original_suite_hash})
     snapshot_sources(output / "source.zip")
-    project = Path(__file__).resolve().parents[1]
-    with zipfile.ZipFile(output / "source.zip", "a", compression=zipfile.ZIP_DEFLATED) as archive:
-        for relative in ("run_pid_optimization.py", "research/PID_Protocol.md", "tests/test_pid.py"):
-            archive.write(project / relative, relative)
     coarse, expanded = _training_tracks(output, suite, settings.seed)
     rng = np.random.default_rng(settings.seed)
     candidates = {}
